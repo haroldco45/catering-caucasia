@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering Caucasia | Sabor y Tradición</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-red-700">Catering <span class="text-gray-800">Caucasia</span></h1>
+            <div class="hidden md:flex space-x-6">
+                <a href="#inicio" class="hover:text-red-700">Inicio</a>
+                <a href="#servicios" class="hover:text-red-700">Servicios</a>
+                <a href="#contacto" class="hover:text-red-700">Cotizar</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero-bg h-[70vh] flex items-center justify-center text-center text-white px-4">
+        <div>
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-4">Eventos Inolvidables en el Bajo Cauca</h2>
+            <p class="text-lg md:text-xl mb-8">Comida gourmet y tradicional para bodas, empresas y reuniones familiares.</p>
+            <a href="https://wa.me/573000000000" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full transition duration-300">
+                <i class="fab fa-whatsapp mr-2"></i> Escríbenos ahora
+            </a>
+        </div>
+    </header>
+
+    <section id="servicios" class="max-w-6xl mx-auto py-16 px-4">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Nuestros Servicios</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition transform hover:scale-105">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2">Eventos Sociales</h3>
+                    <p class="text-gray-600">Bodas y Quinceaños con servicio de meseros y decoración completa.</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition transform hover:scale-105">
+                <img src="https://images.unsplash.com/photo-1531050171651-61afc283582a?auto=format&fit=crop&q=80" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2">Almuerzos Ejecutivos</h3>
+                    <p class="text-gray-600">Menús saludables y puntuales para su empresa o institución.</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition transform hover:scale-105">
+                <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2">Refrigerios</h3>
+                    <p class="text-gray-600">Opciones típicas y gourmet para seminarios y talleres.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="bg-gray-100 py-16 px-4">
+        <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 text-center">Solicitar Cotización</h2>
+            <form id="cateringForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nombre Completo</label>
+                    <input type="text" id="nombre" required class="w-full mt-1 p-2 border rounded-md focus:ring-red-500 focus:border-red-500">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Fecha del Evento</label>
+                        <input type="date" id="fecha" required class="w-full mt-1 p-2 border rounded-md">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">N° de Personas</label>
+                        <input type="number" id="personas" required class="w-full mt-1 p-2 border rounded-md">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Tipo de Servicio</label>
+                    <select id="tipo" class="w-full mt-1 p-2 border rounded-md">
+                        <option>Almuerzo Formal</option>
+                        <option>Buffet</option>
+                        <option>Refrigerios</option>
+                    </select>
+                </div>
+                <button type="button" onclick="enviarWhatsApp()" class="w-full bg-red-700 text-white font-bold py-3 rounded-md hover:bg-red-800 transition">
+                    Enviar Solicitud
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-8 text-center">
+        <p>© 2026 Catering Caucasia - Calidad y Sabor en Antioquia</p>
+    </footer>
+
+    <script>
+        function enviarWhatsApp() {
+            const nombre = document.getElementById('nombre').value;
+            const fecha = document.getElementById('fecha').value;
+            const personas = document.getElementById('personas').value;
+            const tipo = document.getElementById('tipo').value;
+            
+            // Reemplaza con tu número real
+            const telefono = "573000000000"; 
+            
+            const mensaje = `Hola, me gustaría cotizar un servicio de catering:\n\n` +
+                            `*Nombre:* ${nombre}\n` +
+                            `*Fecha:* ${fecha}\n` +
+                            `*Invitados:* ${personas}\n` +
+                            `*Tipo:* ${tipo}`;
+            
+            const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
